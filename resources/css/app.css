@@ -1,9 +1,204 @@
-@import 'tailwindcss';
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.min.css';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+/* Palet warna Leather 177: cokelat kulit + krem */
+:root {
+    --l177-brown: #6b4226;
+    --l177-brown-dark: #4a2c18;
+    --l177-tan: #c69c6d;
+    --l177-cream: #f7f1e8;
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --bs-primary: #6b4226;
+    --bs-primary-rgb: 107, 66, 38;
+    --bs-link-color: #6b4226;
+    --bs-link-color-rgb: 107, 66, 38;
+    --bs-link-hover-color: #4a2c18;
+    --bs-link-hover-color-rgb: 74, 44, 24;
+    --bs-body-bg: #faf8f5;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--l177-brown);
+    --bs-btn-border-color: var(--l177-brown);
+    --bs-btn-hover-bg: var(--l177-brown-dark);
+    --bs-btn-hover-border-color: var(--l177-brown-dark);
+    --bs-btn-active-bg: var(--l177-brown-dark);
+    --bs-btn-active-border-color: var(--l177-brown-dark);
+    --bs-btn-disabled-bg: var(--l177-brown);
+    --bs-btn-disabled-border-color: var(--l177-brown);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--l177-brown);
+    --bs-btn-border-color: var(--l177-brown);
+    --bs-btn-hover-bg: var(--l177-brown);
+    --bs-btn-hover-border-color: var(--l177-brown);
+    --bs-btn-active-bg: var(--l177-brown-dark);
+    --bs-btn-active-border-color: var(--l177-brown-dark);
+}
+
+.btn-whatsapp {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #1f9d55;
+    --bs-btn-border-color: #1f9d55;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #17803f;
+    --bs-btn-hover-border-color: #17803f;
+    --bs-btn-active-bg: #17803f;
+    --bs-btn-active-color: #fff;
+}
+
+.pagination {
+    --bs-pagination-color: var(--l177-brown);
+    --bs-pagination-active-bg: var(--l177-brown);
+    --bs-pagination-active-border-color: var(--l177-brown);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--l177-tan);
+    box-shadow: 0 0 0 0.2rem rgba(198, 156, 109, 0.35);
+}
+
+.bg-brand {
+    background-color: var(--l177-brown) !important;
+}
+
+.bg-cream {
+    background-color: var(--l177-cream) !important;
+}
+
+.text-brand {
+    color: var(--l177-brown) !important;
+}
+
+.brand-logo {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+/* Katalog */
+.hero {
+    background: linear-gradient(135deg, var(--l177-brown-dark), var(--l177-brown));
+    color: #fff;
+}
+
+.product-card {
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(74, 44, 24, 0.12) !important;
+}
+
+.product-thumb {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    width: 100%;
+    background-color: var(--l177-cream);
+}
+
+.product-thumb-placeholder {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--l177-cream);
+    color: var(--l177-tan);
+    font-size: 3rem;
+}
+
+.category-pills {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: thin;
+}
+
+.category-pills .btn {
+    white-space: nowrap;
+}
+
+/* Panel admin & POS */
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background-color: var(--l177-brown-dark);
+}
+
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.78);
+    border-radius: 0.375rem;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.offcanvas.sidebar {
+    min-height: auto;
+}
+
+.stat-card .icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    font-size: 1.4rem;
+    background-color: var(--l177-cream);
+    color: var(--l177-brown);
+}
+
+.pos-products {
+    max-height: calc(100vh - 230px);
+    overflow-y: auto;
+}
+
+.pos-product {
+    cursor: pointer;
+}
+
+.pos-product:hover {
+    border-color: var(--l177-tan) !important;
+}
+
+.table-thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 0.375rem;
+}
+
+/* Nota */
+.receipt {
+    max-width: 380px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+}
+
+@media print {
+    .no-print,
+    .sidebar,
+    nav.navbar {
+        display: none !important;
+    }
+
+    body {
+        background: #fff !important;
+    }
+
+    main {
+        padding: 0 !important;
+    }
+
+    .receipt {
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+    }
 }
