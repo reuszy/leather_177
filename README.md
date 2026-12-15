@@ -1,58 +1,102 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Leather 177 — E-Catalog dan POS
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Prototipe sistem web untuk UMKM **Leather 177** (Cirebon), dibuat untuk mata kuliah Capstone Design & Project, S1 Sistem Informasi, Telkom University.
 
-## About Laravel
+- **E-catalog publik:** daftar produk, kategori, gambar, harga, ketersediaan stok, dan tautan WhatsApp. Tidak ada keranjang, checkout, atau pembayaran daring. Pemesanan dan pesanan khusus dilakukan lewat WhatsApp.
+- **Modul internal:** POS untuk penjualan langsung di toko (stok berkurang otomatis, nota, riwayat transaksi), pengelolaan produk/kategori/stok, dan laporan penjualan.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Tim: Hafid Ramadhan (Scrum Master), Rizqi Dwi Saputra, Tegar Ferdian F.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Laravel 13 · PHP 8.3 · MySQL 8.4 · Bootstrap 5.3 · Vite
 
-## Learning Laravel
+## Instalasi (Windows + Laragon)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Buka **Terminal Laragon**, lalu:
 
 ```bash
-composer require laravel/boost --dev
+cd C:\laragon\www
+git clone <url-repo> Capstone---Leather-177
+cd Capstone---Leather-177
 
-php artisan boost:install
+composer install
+npm install
+copy .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buat database `leather_177` (lewat HeidiSQL Laragon atau `mysql -u root -e "CREATE DATABASE leather_177"`), sesuaikan `DB_USERNAME`/`DB_PASSWORD` di `.env`, lalu:
 
-## Contributing
+```bash
+php artisan migrate --seed
+php artisan storage:link
+npm run build
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Buka <http://localhost:8000>. Untuk mengulang data dari awal: `php artisan migrate:fresh --seed`.
 
-## Code of Conduct
+Selama mengubah tampilan, jalankan `npm run dev` di terminal kedua agar CSS/JS diperbarui otomatis.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Akun uji (UAT)
 
-## Security Vulnerabilities
+| Peran | Email | Kata sandi |
+| --- | --- | --- |
+| Pemilik | `pemilik@leather177.test` | `password` |
+| Kasir | `kasir@leather177.test` | `password` |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Ganti kata sandi sebelum sistem dipakai sungguhan. Seeder juga membuat 21 produk contoh dalam 5 kategori dan sekitar 26 transaksi contoh selama 14 hari terakhir. Semuanya data perkiraan dan perlu diganti dengan data asli dari pemilik.
 
-## License
+## Pengaturan toko (`.env`)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Variabel | Contoh | Fungsi |
+| --- | --- | --- |
+| `STORE_WHATSAPP` | `6281234567890` | Nomor WhatsApp tujuan (format 62…, tanpa `+`/`0`) |
+| `STORE_ADDRESS` | `Cirebon, Jawa Barat` | Ditampilkan di footer dan nota |
+| `STORE_HOURS` | `Senin–Sabtu, 08.00–17.00 WIB` | Jam buka di footer |
+| `SESSION_LIFETIME` | `30` | Sesi berakhir setelah 30 menit tidak aktif |
+
+Setelah mengubah `.env`, jalankan `php artisan config:clear`.
+
+## Hak akses
+
+| Fitur | Pengunjung | Kasir | Pemilik |
+| --- | :-: | :-: | :-: |
+| E-catalog, WhatsApp | ✔ | ✔ | ✔ |
+| POS, nota | | ✔ | ✔ |
+| Riwayat transaksi | | milik sendiri | semua |
+| Produk, kategori, stok, laporan | | | ✔ |
+
+Akses dibatasi di sisi server oleh middleware `role` ([app/Http/Middleware/EnsureUserHasRole.php](app/Http/Middleware/EnsureUserHasRole.php)) dan policy ([app/Policies/SalePolicy.php](app/Policies/SalePolicy.php)). Kasir yang membuka URL milik pemilik mendapat respons 403.
+
+## Pengujian otomatis
+
+```bash
+php artisan test
+```
+
+Tes ada di `tests/Feature` dan disusun mengikuti skenario Blackbox: login, hak akses, CRUD kategori/produk, e-catalog, stok, transaksi POS, dan laporan. Tes memakai SQLite di memori, sehingga database MySQL tidak tersentuh.
+
+## Struktur penting
+
+```
+app/Enums/               Role, PaymentMethod, StockMovementType
+app/Http/Controllers/    Catalog, Pos, Sale, Dashboard, Admin/* (Product, Category, Stock, Report)
+app/Http/Requests/       Validasi (Form Request)
+app/Services/            StockService (semua perubahan stok), SaleService (transaksi POS)
+database/seeders/        Akun, produk contoh, transaksi contoh
+resources/views/         Blade (catalog, pos, sales, admin, auth)
+docs/ERD.md              ERD + kamus data
+docs/PANDUAN-DESAIN-UI.md  Acuan desain untuk Figma
+```
+
+## Kode pihak ketiga
+
+| Komponen | Lisensi | Sumber |
+| --- | --- | --- |
+| Laravel Framework | MIT | https://github.com/laravel/framework |
+| Bootstrap 5.3 | MIT | https://github.com/twbs/bootstrap |
+| Bootstrap Icons 1.11 | MIT | https://github.com/twbs/icons |
+| Popper 2 | MIT | https://github.com/floating-ui/floating-ui |
+| Vite + laravel-vite-plugin | MIT | https://github.com/vitejs/vite |
