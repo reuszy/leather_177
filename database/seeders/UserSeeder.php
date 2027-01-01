@@ -20,12 +20,12 @@ class UserSeeder extends Seeder
     {
         User::updateOrCreate(
             ['email' => 'pemilik@leather177.test'],
-            ['name' => 'Hj. Opa Musyaropah', 'username' => self::OWNER_USERNAME ?: null, 'password' => 'password', 'role' => Role::Owner, 'email_verified_at' => now()],
+            ['name' => 'Hj. Opa Musyaropah', 'username' => self::OWNER_USERNAME ?: null, 'password' => 'pemilikopa177', 'role' => Role::Owner, 'email_verified_at' => now()],
         );
 
         User::updateOrCreate(
             ['email' => 'kasir@leather177.test'],
-            ['name' => 'Kasir Leather 177', 'username' => self::CASHIER_USERNAME ?: null, 'password' => 'password', 'role' => Role::Cashier, 'email_verified_at' => now()],
+            ['name' => 'Kasir Leather 177', 'username' => self::CASHIER_USERNAME ?: null, 'password' => 'kasirle177', 'role' => Role::Cashier, 'email_verified_at' => now()],
         );
     }
 }
