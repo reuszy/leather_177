@@ -35,24 +35,29 @@
         @yield('content')
     </main>
 
-    <footer class="bg-dark text-white-50 py-4 mt-5">
+    <footer class="site-footer mt-5">
         <div class="container">
-            <div class="row g-3">
-                <div class="col-md-6">
-                    <div class="text-white fw-semibold mb-1">{{ config('leather.name') }}</div>
-                    <div class="small">Produk kulit asli buatan pengrajin Cirebon.</div>
-                    <div class="small"><i class="bi bi-geo-alt"></i> {{ config('leather.address') }}</div>
-                    <div class="small"><i class="bi bi-clock"></i> {{ config('leather.opening_hours') }}</div>
-                </div>
-                <div class="col-md-6 text-md-end small">
-                    <div>Pemesanan dan pesanan khusus (custom order) melalui WhatsApp.</div>
-                    <a class="link-light" href="{{ whatsapp_url() }}" target="_blank" rel="noopener">
-                        <i class="bi bi-whatsapp"></i> +{{ config('leather.whatsapp') }}
+            <div class="site-footer-main">
+                <div>
+                    <a class="site-logo brand-logo" href="{{ route('catalog.index') }}">
+                        <i class="bi bi-bag-fill" aria-hidden="true"></i> {{ config('leather.name') }}
                     </a>
-                    <div class="mt-2"><a class="link-secondary" href="{{ route('login') }}">Masuk staf</a></div>
+                    <p class="mb-0 mt-1">Produk kulit asli buatan pengrajin Cirebon.</p>
                 </div>
+                <ul class="site-footer-info">
+                    <li><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ config('leather.address') }}</li>
+                    <li><i class="bi bi-clock" aria-hidden="true"></i> {{ config('leather.opening_hours') }}</li>
+                    <li>
+                        <a href="{{ whatsapp_url() }}" target="_blank" rel="noopener" aria-label="WhatsApp +{{ config('leather.whatsapp') }}">
+                            <i class="bi bi-whatsapp" aria-hidden="true"></i> +{{ config('leather.whatsapp') }}
+                        </a>
+                    </li>
+                </ul>
             </div>
-            <div class="small text-center mt-3">&copy; {{ date('Y') }} {{ config('leather.name') }}</div>
+            <div class="site-footer-bottom">
+                <span>&copy; {{ date('Y') }} {{ config('leather.name') }}</span>
+                <a href="{{ route('login') }}">Masuk staf</a>
+            </div>
         </div>
     </footer>
 </body>

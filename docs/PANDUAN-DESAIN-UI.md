@@ -39,6 +39,8 @@ Hasil impor tetap perlu dirapikan agar layak dijadikan lampiran laporan.
 | A1 | Beranda / Katalog | `/` | Header putih tipis (logo, kolom pencarian, tombol WhatsApp), judul ringkas, filter kategori (pill) sejajar dengan urutan harga, grid produk (2 kolom di HP, 4 di desktop), navigasi halaman berbentuk bulat, baris ajakan custom order |
 | A2 | Detail Produk | `/produk/{slug}` | Galeri foto (geser, panah, thumbnail), kategori, kode, harga, badge stok, deskripsi, tombol "Pesan via WhatsApp", produk terkait |
 
+Semua halaman publik memakai footer putih tipis senada dengan header: logo, alamat, jam buka, nomor WhatsApp, hak cipta, dan tautan "Masuk staf".
+
 Kartu produk memuat: foto 1:1, kategori, nama, harga, badge stok, dan tombol WhatsApp. Tombol WhatsApp membuka `wa.me` dengan pesan otomatis berisi nama, kode, dan tautan produk.
 
 ### B. Autentikasi

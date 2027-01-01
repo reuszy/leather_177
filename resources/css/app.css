@@ -408,6 +408,57 @@ a.page-nav-item:hover {
     border-top: 1px solid rgba(74, 44, 24, 0.1);
 }
 
+.site-footer {
+    background-color: #fff;
+    border-top: 1px solid rgba(74, 44, 24, 0.1);
+    color: var(--bs-secondary-color);
+    font-size: 0.875rem;
+}
+
+.site-footer-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 1.25rem;
+}
+
+.site-footer-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-footer-info .bi {
+    margin-right: 0.25rem;
+    color: var(--l177-brown);
+}
+
+.site-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.75rem;
+    border-top: 1px solid rgba(74, 44, 24, 0.1);
+    font-size: 0.8rem;
+}
+
+.site-footer-info a,
+.site-footer-bottom a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.site-footer-info a:hover,
+.site-footer-bottom a:hover {
+    color: var(--l177-brown);
+    text-decoration: underline;
+}
+
 /* Panel admin & POS */
 .sidebar {
     width: 240px;
