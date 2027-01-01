@@ -15,12 +15,10 @@
 
     <div class="row g-4">
         <div class="col-md-6">
-            <div class="rounded-3 overflow-hidden shadow-sm">
-                @include('partials.product-image', ['product' => $product])
-            </div>
+            @include('partials.product-gallery')
         </div>
         <div class="col-md-6">
-            <div class="text-muted">{{ $product->category->name }} · Kode {{ $product->sku }}</div>
+            <div class="text-muted">{{ $product->category->name }}</div>
             <h1 class="h3 fw-bold mt-1">{{ $product->name }}</h1>
             <div class="fs-3 fw-bold text-brand mb-2">{{ rupiah($product->price) }}</div>
             <span class="badge fs-6 text-bg-{{ $product->availabilityBadge() }} mb-3">{{ $product->availabilityLabel() }}</span>
@@ -32,7 +30,7 @@
 
             <div class="d-grid gap-2 mt-4">
                 <a href="{{ $product->whatsappUrl() }}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">
-                    <i class="bi bi-whatsapp"></i> {{ $product->stock > 0 ? 'Pesan via WhatsApp' : 'Tanya Ketersediaan via WhatsApp' }}
+                    <i class="bi bi-whatsapp"></i> {{ $product->stock > 0 ? 'Pesan Produk' : 'Tanya Ketersediaan' }}
                 </a>
                 <a href="{{ route('catalog.index') }}" class="btn btn-outline-primary">
                     <i class="bi bi-arrow-left"></i> Kembali ke Katalog

@@ -85,20 +85,50 @@
 
         <div class="col-lg-4">
             <div class="card border-0 shadow-sm mb-3">
-                <div class="card-body">
-                    <label for="image" class="form-label">Gambar Produk</label>
-                    <img id="imagePreview" src="{{ $product->imageUrl() }}" alt="Pratinjau"
-                         class="img-fluid rounded mb-2 {{ $product->imageUrl() ? '' : 'd-none' }}">
-                    <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp" data-preview="#imagePreview"
-                           class="form-control @error('image') is-invalid @enderror">
-                    @error('image') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                    <div class="form-text">JPG, PNG, atau WEBP, maksimal 2 MB.</div>
-                    @if ($product->image)
-                        <div class="form-check mt-2">
-                            <input class="form-check-input" type="checkbox" name="remove_image" value="1" id="remove_image">
-                            <label class="form-check-label" for="remove_image">Hapus gambar saat ini</label>
+                <div class="card-body" data-product-photos data-max="{{ \App\Models\ProductImage::MAX_PER_PRODUCT }}">
+                    <label for="images" class="form-label">Foto Produk</label>
+                    @php
+                        $photoErrors = collect([$errors->get('images'), $errors->get('images.*'), $errors->get('remove_images.*')])->flatten()->unique();
+                        $removed = (array) old('remove_images', []);
+                        $cover = old('cover', $product->images->first()?->id);
+                    @endphp
+
+                    <div class="photo-grid mb-2" data-photo-grid>
+                        @foreach ($product->images as $image)
+                            <div class="photo-tile">
+                                <input type="checkbox" class="btn-check" name="remove_images[]" value="{{ $image->id }}" id="remove_{{ $image->id }}"
+                                       autocomplete="off" @checked(in_array((string) $image->id, $removed))>
+                                <img src="{{ $image->url() }}" alt="Foto {{ $loop->iteration }}">
+                                <label class="photo-remove" for="remove_{{ $image->id }}" title="Hapus / batal hapus foto">
+                                    <i class="bi bi-trash" aria-hidden="true"></i><span class="visually-hidden">Hapus foto {{ $loop->iteration }}</span>
+                                </label>
+                                <label class="photo-cover">
+                                    <input type="radio" name="cover" value="{{ $image->id }}" autocomplete="off" @checked((string) $cover === (string) $image->id)> Utama
+                                </label>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <template>
+                        <div class="photo-tile">
+                            <img src="" alt="Foto baru">
+                            <button type="button" class="photo-remove" data-photo-remove title="Batalkan foto ini">
+                                <i class="bi bi-x-lg" aria-hidden="true"></i><span class="visually-hidden">Batalkan foto ini</span>
+                            </button>
+                            <label class="photo-cover"><input type="radio" name="cover" value=""> Utama</label>
                         </div>
-                    @endif
+                    </template>
+
+                    <input type="file" id="images" name="images[]" multiple accept="image/jpeg,image/png,image/webp"
+                           class="form-control {{ $photoErrors->isNotEmpty() ? 'is-invalid' : '' }}">
+                    @foreach ($photoErrors as $message)
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @endforeach
+                    <div class="small text-danger" data-photo-notice role="status"></div>
+                    <div class="form-text">
+                        Maksimal {{ \App\Models\ProductImage::MAX_PER_PRODUCT }} foto (JPG, PNG, atau WEBP). Bisa pilih beberapa foto sekaligus; foto berukuran besar diperkecil otomatis.
+                        Foto bertanda <strong>Utama</strong> tampil di daftar katalog.
+                    </div>
                 </div>
             </div>
 

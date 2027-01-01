@@ -20,7 +20,7 @@ class CatalogController extends Controller
             : null;
 
         $products = Product::active()
-            ->with('category')
+            ->with(['category', 'coverImage'])
             ->search($request->string('q')->trim()->toString())
             ->when($activeCategory, fn ($q) => $q->where('category_id', $activeCategory->id))
             ->when($request->input('urut') === 'termurah', fn ($q) => $q->orderBy('price'))
@@ -37,7 +37,10 @@ class CatalogController extends Controller
     {
         abort_unless($product->is_active, 404);
 
+        $product->load(['category', 'images']);
+
         $related = Product::active()
+            ->with('coverImage')
             ->where('category_id', $product->category_id)
             ->whereKeyNot($product->id)
             ->inRandomOrder()

@@ -78,9 +78,102 @@
 }
 
 /* Katalog */
-.hero {
-    background: linear-gradient(135deg, var(--l177-brown-dark), var(--l177-brown));
-    color: #fff;
+.site-header {
+    background-color: #fff;
+    border-bottom: 1px solid rgba(74, 44, 24, 0.1);
+}
+
+.site-header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem 1.5rem;
+    padding-block: 0.625rem;
+}
+
+.site-logo {
+    color: var(--l177-brown);
+    font-size: 1.15rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Di HP kolom pencarian turun ke baris kedua */
+.site-search {
+    position: relative;
+    order: 1;
+    flex: 1 0 100%;
+}
+
+.site-search .bi {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--l177-brown);
+    pointer-events: none;
+}
+
+.site-search input {
+    width: 100%;
+    height: 2.5rem;
+    padding: 0 1rem 0 2.625rem;
+    border: 1px solid transparent;
+    border-radius: 2rem;
+    background-color: var(--l177-cream);
+}
+
+.site-search input:focus {
+    outline: 0;
+    border-color: var(--l177-tan);
+    background-color: #fff;
+    box-shadow: 0 0 0 0.2rem rgba(198, 156, 109, 0.35);
+}
+
+.site-contact {
+    --bs-btn-padding-x: 1rem;
+    --bs-btn-font-size: 0.9rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+    .site-header-inner {
+        flex-wrap: nowrap;
+    }
+
+    .site-search {
+        order: 0;
+        flex: 0 1 30rem;
+    }
+}
+
+.catalog-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.catalog-sort {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.catalog-sort .form-select {
+    width: auto;
+}
+
+@media (min-width: 992px) {
+    .catalog-toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+    }
 }
 
 .product-card {
@@ -110,14 +203,209 @@
     font-size: 3rem;
 }
 
-.category-pills {
+/* Galeri foto di halaman detail produk */
+.gallery-control {
+    width: 3.5rem;
+    opacity: 1;
+}
+
+.gallery-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--l177-brown-dark);
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.2);
+}
+
+.gallery-counter {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 2;
+    padding: 0.125rem 0.625rem;
+    border-radius: 1rem;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 0.8rem;
+}
+
+.gallery-thumbs {
+    position: relative;
+    display: flex;
+    gap: 0.5rem;
     overflow-x: auto;
-    flex-wrap: nowrap;
     scrollbar-width: thin;
 }
 
-.category-pills .btn {
+.gallery-thumb {
+    flex: 0 0 4.25rem;
+    height: 4.25rem;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: var(--l177-cream);
+    opacity: 0.65;
+}
+
+.gallery-thumb.active,
+.gallery-thumb:hover {
+    border-color: var(--l177-brown);
+    opacity: 1;
+}
+
+.gallery-thumb img,
+.photo-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Pengelolaan foto di form produk */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 0.5rem;
+}
+
+.photo-tile {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: var(--l177-cream);
+}
+
+.photo-remove {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--bs-danger);
+    cursor: pointer;
+}
+
+.photo-cover {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 0.25rem 0.5rem;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.photo-tile > .btn-check:checked ~ img {
+    opacity: 0.25;
+    filter: grayscale(1);
+}
+
+.photo-tile > .btn-check:checked ~ .photo-remove {
+    background-color: var(--bs-danger);
+    color: #fff;
+}
+
+.photo-tile > .btn-check:checked ~ .photo-cover {
+    visibility: hidden;
+}
+
+.photo-tile > .btn-check:focus-visible ~ .photo-remove {
+    outline: 2px solid var(--l177-brown);
+}
+
+.category-pills {
+    display: flex;
+    gap: 0.5rem;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.category-pill {
+    flex-shrink: 0;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid rgba(74, 44, 24, 0.15);
+    border-radius: 2rem;
+    background-color: #fff;
+    color: var(--l177-brown-dark);
+    font-size: 0.875rem;
+    text-decoration: none;
     white-space: nowrap;
+}
+
+.category-pill:hover {
+    border-color: var(--l177-brown);
+}
+
+.category-pill.active {
+    border-color: var(--l177-brown);
+    background-color: var(--l177-brown);
+    color: #fff;
+}
+
+.category-pill:focus-visible {
+    outline: 2px solid var(--l177-tan);
+    outline-offset: -2px;
+}
+
+.page-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+    margin-top: 2rem;
+}
+
+.page-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 2rem;
+    color: var(--l177-brown-dark);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+a.page-nav-item:hover {
+    background-color: var(--l177-cream);
+}
+
+.page-nav-item.active {
+    background-color: var(--l177-brown);
+    color: #fff;
+}
+
+.page-nav-item.disabled {
+    opacity: 0.35;
+}
+
+.page-nav-item:focus-visible {
+    outline: 2px solid var(--l177-tan);
+}
+
+/* Ajakan custom order di akhir katalog */
+.custom-order {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(74, 44, 24, 0.1);
 }
 
 /* Panel admin & POS */
@@ -184,6 +472,7 @@
 @media print {
     .no-print,
     .sidebar,
+    .site-header,
     nav.navbar {
         display: none !important;
     }

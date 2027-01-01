@@ -34,6 +34,18 @@ class CatalogTest extends TestCase
         $this->get('/?kategori=tas')->assertSee('Tas Ransel')->assertDontSee('Dompet Koin');
     }
 
+    public function test_navigasi_halaman_mempertahankan_filter(): void
+    {
+        $tas = Category::factory()->create(['name' => 'Tas', 'slug' => 'tas']);
+        Product::factory()->count(13)->create(['category_id' => $tas->id]);
+
+        $this->get('/?kategori=tas')
+            ->assertSee('Halaman berikutnya')
+            ->assertSee('kategori=tas&amp;page=2', false)
+            ->assertDontSee('Showing');
+        $this->get('/?kategori=tas&page=2')->assertOk()->assertSee('Halaman sebelumnya');
+    }
+
     public function test_detail_produk_menampilkan_stok_dan_tautan_whatsapp(): void
     {
         $product = Product::factory()->stock(0)->create(['name' => 'Sofa Kulit']);
@@ -43,6 +55,21 @@ class CatalogTest extends TestCase
             ->assertSee('Sofa Kulit')
             ->assertSee('Stok habis')
             ->assertSee('https://wa.me/'.config('leather.whatsapp'), false);
+    }
+
+    public function test_detail_produk_menampilkan_galeri_bila_foto_lebih_dari_satu(): void
+    {
+        $product = Product::factory()->create();
+        $product->images()->create(['path' => 'products/kedua.jpg', 'sort_order' => 1]);
+
+        $this->get(route('catalog.show', $product))->assertSee('products/kedua.jpg')->assertDontSee('data-gallery', false);
+
+        $product->images()->create(['path' => 'products/utama.jpg', 'sort_order' => 0]);
+
+        $this->get(route('catalog.show', $product))
+            ->assertSee('data-gallery', false)
+            ->assertSeeInOrder(['products/utama.jpg', 'products/kedua.jpg']);
+        $this->get('/')->assertSee('products/utama.jpg')->assertDontSee('products/kedua.jpg');
     }
 
     public function test_detail_produk_nonaktif_tidak_dapat_dibuka(): void

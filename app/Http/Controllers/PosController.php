@@ -15,9 +15,9 @@ class PosController extends Controller
     public function create(): View
     {
         $products = Product::active()
-            ->with('category:id,name')
+            ->with(['category:id,name', 'coverImage'])
             ->orderBy('name')
-            ->get(['id', 'category_id', 'sku', 'name', 'price', 'stock', 'image'])
+            ->get(['id', 'category_id', 'sku', 'name', 'price', 'stock'])
             ->map(fn (Product $p) => [
                 'id' => $p->id,
                 'sku' => $p->sku,

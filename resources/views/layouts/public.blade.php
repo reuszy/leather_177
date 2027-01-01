@@ -8,26 +8,28 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="d-flex flex-column min-vh-100">
-    <nav class="navbar navbar-expand-md navbar-dark bg-brand sticky-top">
-        <div class="container">
-            <a class="navbar-brand brand-logo" href="{{ route('catalog.index') }}">
-                <i class="bi bi-bag-fill me-1"></i> {{ config('leather.name') }}
+    <header class="site-header sticky-top">
+        <div class="container site-header-inner">
+            <a class="site-logo brand-logo" href="{{ route('catalog.index') }}">
+                <i class="bi bi-bag-fill" aria-hidden="true"></i> {{ config('leather.name') }}
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#publicNav" aria-label="Buka menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="publicNav">
-                <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
-                    <li class="nav-item"><a class="nav-link" href="{{ route('catalog.index') }}">Katalog</a></li>
-                    <li class="nav-item">
-                        <a class="btn btn-whatsapp btn-sm my-2 my-md-0" href="{{ whatsapp_url('Halo Leather 177, saya ingin bertanya tentang produk.') }}" target="_blank" rel="noopener">
-                            <i class="bi bi-whatsapp"></i> Hubungi Kami
-                        </a>
-                    </li>
-                </ul>
-            </div>
+
+            <form method="GET" action="{{ route('catalog.index') }}" class="site-search" role="search">
+                {{-- Pencarian di halaman katalog tetap memakai kategori dan urutan yang sedang dipilih --}}
+                @if (request()->routeIs('catalog.index'))
+                    @foreach (array_filter(request()->only('kategori', 'urut')) as $name => $value)
+                        <input type="hidden" name="{{ $name }}" value="{{ $value }}">
+                    @endforeach
+                @endif
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari produk, misalnya: sofa" aria-label="Cari produk" enterkeyhint="search">
+            </form>
+
+            <a class="btn btn-whatsapp rounded-pill site-contact" href="{{ whatsapp_url('Halo Leather 177, saya ingin bertanya tentang produk.') }}" target="_blank" rel="noopener">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i> Hubungi Kami
+            </a>
         </div>
-    </nav>
+    </header>
 
     <main class="flex-grow-1">
         @yield('content')

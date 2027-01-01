@@ -2,9 +2,11 @@
 
 namespace App\Http\Requests;
 
+use App\Models\ProductImage;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class ProductRequest extends FormRequest
 {
@@ -40,10 +42,41 @@ class ProductRequest extends FormRequest
             'price' => ['required', 'integer', 'min:0', 'max:1000000000'],
             // Stok awal hanya diisi saat tambah produk; perubahan berikutnya lewat menu Stok
             'stock' => [$creating ? 'required' : 'prohibited', 'integer', 'min:0', 'max:100000'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-            'remove_image' => ['nullable', 'boolean'],
+            'images' => ['nullable', 'array', 'list', 'max:'.ProductImage::MAX_PER_PRODUCT],
+            'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'remove_images' => [$creating ? 'prohibited' : 'nullable', 'array'],
+            'remove_images.*' => ['integer', 'distinct', Rule::exists('product_images', 'id')->where('product_id', $id)],
+            // Foto utama: ID foto lama ("12") atau indeks foto baru ("new-0")
+            'cover' => ['nullable', 'string', 'regex:/^(new-)?\d+$/'],
             'is_active' => ['boolean'],
         ];
+    }
+
+    /** Jumlah foto lama yang tersisa ditambah foto baru tidak boleh melebihi batas. */
+    public function after(): array
+    {
+        return [
+            function (Validator $validator) {
+                $product = $this->route('product');
+
+                if (! $product || ! $this->hasFile('images') || $validator->errors()->hasAny(['images', 'remove_images', 'remove_images.*'])) {
+                    return;
+                }
+
+                $uploads = count($this->file('images'));
+                $kept = $product->images()->whereKeyNot($this->input('remove_images', []))->count();
+
+                if ($kept + $uploads > ProductImage::MAX_PER_PRODUCT) {
+                    $validator->errors()->add('images', $this->messages()['images.max']);
+                }
+            },
+        ];
+    }
+
+    /** Data untuk tabel products (tanpa stok dan foto yang dikelola terpisah). */
+    public function productData(): array
+    {
+        return $this->safe()->except(['stock', 'images', 'remove_images', 'cover']);
     }
 
     public function attributes(): array
@@ -56,7 +89,10 @@ class ProductRequest extends FormRequest
             'description' => 'deskripsi',
             'price' => 'harga',
             'stock' => 'stok awal',
-            'image' => 'gambar',
+            'images' => 'foto produk',
+            'images.*' => 'foto produk',
+            'remove_images.*' => 'foto yang dihapus',
+            'cover' => 'foto utama',
         ];
     }
 
@@ -64,6 +100,8 @@ class ProductRequest extends FormRequest
     {
         return [
             'sku.regex' => 'Kode produk hanya boleh berisi huruf, angka, dan tanda hubung (-).',
+            'images.max' => 'Foto produk maksimal '.ProductImage::MAX_PER_PRODUCT.' per produk.',
+            'images.*.max' => 'Ukuran setiap foto maksimal 2 MB.',
             'slug.unique' => 'Kombinasi nama dan kode produk sudah dipakai.',
         ];
     }

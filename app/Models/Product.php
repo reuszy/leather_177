@@ -9,9 +9,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
-#[Fillable(['category_id', 'sku', 'name', 'slug', 'description', 'price', 'image', 'is_active'])]
+#[Fillable(['category_id', 'sku', 'name', 'slug', 'description', 'price', 'is_active'])]
 class Product extends Model
 {
     /** @use HasFactory<ProductFactory> */
@@ -32,6 +32,18 @@ class Product extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    /** Semua foto produk, foto utama di urutan pertama. */
+    public function images(): HasMany
+    {
+        return $this->hasMany(ProductImage::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    /** Foto utama yang tampil di kartu katalog, POS, dan daftar produk. */
+    public function coverImage(): HasOne
+    {
+        return $this->hasOne(ProductImage::class)->ofMany(['sort_order' => 'min', 'id' => 'min']);
     }
 
     public function stockMovements(): HasMany
@@ -61,7 +73,7 @@ class Product extends Model
 
     public function imageUrl(): ?string
     {
-        return $this->image ? Storage::disk('public')->url($this->image) : null;
+        return $this->coverImage?->url();
     }
 
     public function isLowStock(): bool

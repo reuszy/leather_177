@@ -1,4 +1,6 @@
 import * as bootstrap from 'bootstrap';
+import './product-gallery';
+import './product-photos';
 
 window.bootstrap = bootstrap;
 
@@ -12,17 +14,9 @@ document.addEventListener('submit', (event) => {
     }
 });
 
-// Pratinjau gambar sebelum diunggah
+// Pilihan urutan katalog langsung diterapkan saat diubah
 document.addEventListener('change', (event) => {
-    const input = event.target;
-    if (!input.matches('input[type="file"][data-preview]')) {
-        return;
-    }
-
-    const preview = document.querySelector(input.dataset.preview);
-    const file = input.files?.[0];
-    if (preview && file) {
-        preview.src = URL.createObjectURL(file);
-        preview.classList.remove('d-none');
+    if (event.target.matches('select[data-autosubmit]')) {
+        event.target.form.requestSubmit();
     }
 });

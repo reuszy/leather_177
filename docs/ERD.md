@@ -11,6 +11,7 @@ erDiagram
     USERS ||--o{ SALES : "mencatat"
     USERS ||--o{ STOCK_MOVEMENTS : "melakukan"
     CATEGORIES ||--o{ PRODUCTS : "mengelompokkan"
+    PRODUCTS ||--o{ PRODUCT_IMAGES : "memiliki foto"
     PRODUCTS ||--o{ SALE_ITEMS : "terjual dalam"
     PRODUCTS ||--o{ STOCK_MOVEMENTS : "memiliki riwayat"
     SALES ||--|{ SALE_ITEMS : "berisi"
@@ -46,8 +47,16 @@ erDiagram
         text description
         int price "rupiah"
         int stock
-        varchar image "path gambar"
         boolean is_active "tampil di katalog"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PRODUCT_IMAGES {
+        bigint id PK
+        bigint product_id FK
+        varchar path "path berkas foto"
+        smallint sort_order "0 = foto utama"
         timestamp created_at
         timestamp updated_at
     }
@@ -102,6 +111,7 @@ Tabel bawaan Laravel (`sessions`, `password_reset_tokens`, `cache`, `cache_locks
 | categories → products | 1 : N | Satu kategori memiliki banyak produk; setiap produk wajib memiliki satu kategori. |
 | users → sales | 1 : N | Satu pengguna (kasir/pemilik) mencatat banyak transaksi. |
 | sales → sale_items | 1 : N (minimal 1) | Satu transaksi berisi satu atau lebih baris barang. |
+| products → product_images | 1 : N (0–8) | Satu produk memiliki nol sampai delapan foto; batas 8 dijaga di aplikasi. |
 | products → sale_items | 1 : N | Satu produk dapat muncul di banyak transaksi. |
 | products → stock_movements | 1 : N | Setiap perubahan stok produk dicatat satu baris. |
 | sales → stock_movements | 1 : N | Satu transaksi menghasilkan satu catatan pengurangan stok per produk. |
@@ -144,11 +154,20 @@ Tabel bawaan Laravel (`sessions`, `password_reset_tokens`, `cache`, `cache_locks
 | description | TEXT | | Ya | Bahan, ukuran, warna |
 | price | INT UNSIGNED | | Tidak | Harga jual dalam rupiah |
 | stock | INT UNSIGNED | | Tidak | Stok saat ini; hanya diubah melalui `StockService` |
-| image | VARCHAR(255) | | Ya | Path berkas di `storage/app/public/products` |
 | is_active | BOOLEAN | | Tidak | `1` = tampil di e-catalog dan POS |
 | created_at, updated_at | TIMESTAMP | | Ya | |
 
-### 3.4 sales — transaksi penjualan (POS)
+### 3.4 product_images — foto produk
+
+| Kolom | Tipe | Kunci | Null | Keterangan |
+| --- | --- | --- | --- | --- |
+| id | BIGINT UNSIGNED | PK | Tidak | |
+| product_id | BIGINT UNSIGNED | FK → products.id, IDX | Tidak | Foto ikut terhapus bila produk dihapus (CASCADE) |
+| path | VARCHAR(255) | | Tidak | Path berkas di `storage/app/public/products` |
+| sort_order | SMALLINT UNSIGNED | IDX | Tidak | Urutan tampil; urutan terkecil menjadi foto utama |
+| created_at, updated_at | TIMESTAMP | | Ya | |
+
+### 3.5 sales — transaksi penjualan (POS)
 
 | Kolom | Tipe | Kunci | Null | Keterangan |
 | --- | --- | --- | --- | --- |
@@ -164,7 +183,7 @@ Tabel bawaan Laravel (`sessions`, `password_reset_tokens`, `cache`, `cache_locks
 | created_at | TIMESTAMP | IDX | Ya | Waktu transaksi, dipakai laporan |
 | updated_at | TIMESTAMP | | Ya | |
 
-### 3.5 sale_items — rincian barang per transaksi
+### 3.6 sale_items — rincian barang per transaksi
 
 | Kolom | Tipe | Kunci | Null | Keterangan |
 | --- | --- | --- | --- | --- |
@@ -177,7 +196,7 @@ Tabel bawaan Laravel (`sessions`, `password_reset_tokens`, `cache`, `cache_locks
 | subtotal | INT UNSIGNED | | Tidak | price × quantity |
 | created_at, updated_at | TIMESTAMP | | Ya | |
 
-### 3.6 stock_movements — riwayat perubahan stok
+### 3.7 stock_movements — riwayat perubahan stok
 
 | Kolom | Tipe | Kunci | Null | Keterangan |
 | --- | --- | --- | --- | --- |

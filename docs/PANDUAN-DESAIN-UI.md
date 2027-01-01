@@ -17,7 +17,7 @@ Hasil impor tetap perlu dirapikan agar layak dijadikan lampiran laporan.
 
 | Token | Nilai | Pemakaian |
 | --- | --- | --- |
-| Cokelat kulit (primary) | `#6B4226` | Navbar katalog, tombol utama, harga |
+| Cokelat kulit (primary) | `#6B4226` | Logo katalog, tombol utama, filter kategori aktif, harga |
 | Cokelat tua | `#4A2C18` | Sidebar admin, *hover* tombol |
 | Tan | `#C69C6D` | Aksen, *focus ring*, ikon placeholder |
 | Krem | `#F7F1E8` | Latar kartu info, placeholder gambar |
@@ -36,8 +36,8 @@ Hasil impor tetap perlu dirapikan agar layak dijadikan lampiran laporan.
 
 | No | Halaman | URL | Isi utama |
 | --- | --- | --- | --- |
-| A1 | Beranda / Katalog | `/` | Hero + kolom pencarian + urutan harga, filter kategori (pill), grid produk (2 kolom di HP, 4 di desktop), banner custom order |
-| A2 | Detail Produk | `/produk/{slug}` | Foto, kategori, kode, harga, badge stok, deskripsi, tombol "Pesan via WhatsApp", produk terkait |
+| A1 | Beranda / Katalog | `/` | Header putih tipis (logo, kolom pencarian, tombol WhatsApp), judul ringkas, filter kategori (pill) sejajar dengan urutan harga, grid produk (2 kolom di HP, 4 di desktop), navigasi halaman berbentuk bulat, baris ajakan custom order |
+| A2 | Detail Produk | `/produk/{slug}` | Galeri foto (geser, panah, thumbnail), kategori, kode, harga, badge stok, deskripsi, tombol "Pesan via WhatsApp", produk terkait |
 
 Kartu produk memuat: foto 1:1, kategori, nama, harga, badge stok, dan tombol WhatsApp. Tombol WhatsApp membuka `wa.me` dengan pesan otomatis berisi nama, kode, dan tautan produk.
 
@@ -53,7 +53,7 @@ Kartu produk memuat: foto 1:1, kategori, nama, harga, badge stok, dan tombol Wha
 | --- | --- | --- | --- |
 | C1 | Dashboard | `/dashboard` | 4 kartu statistik, daftar stok menipis, 5 transaksi terakhir |
 | C2 | Daftar Produk | `/admin/produk` | Filter (cari, kategori, status), tabel + aksi stok/ubah/hapus |
-| C3 | Form Produk | `/admin/produk/create`, `/admin/produk/{id}/edit` | Nama, kode, kategori, harga, stok awal (hanya saat tambah), deskripsi, unggah gambar + pratinjau, saklar tampil di katalog |
+| C3 | Form Produk | `/admin/produk/create`, `/admin/produk/{id}/edit` | Nama, kode, kategori, harga, stok awal (hanya saat tambah), deskripsi, unggah hingga 8 foto + pratinjau + pilih foto utama, saklar tampil di katalog |
 | C4 | Daftar Kategori | `/admin/kategori` | Tabel + jumlah produk |
 | C5 | Form Kategori | `/admin/kategori/create` | Nama, deskripsi |
 | C6 | Stok | `/admin/stok` | Filter semua/menipis/habis, tabel stok |
