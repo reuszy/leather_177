@@ -7,7 +7,7 @@
     <title>@yield('title', 'Dashboard') — {{ config('leather.name') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="admin">
 @php
     $user = auth()->user();
     $menu = [
@@ -23,36 +23,24 @@
 
 <div class="d-flex">
     {{-- Sidebar desktop --}}
-    <aside class="sidebar d-none d-lg-flex flex-column flex-shrink-0 p-3 text-white">
+    <aside class="sidebar d-none d-lg-flex">
         @include('layouts.partials.sidebar')
     </aside>
 
-    <div class="flex-grow-1 d-flex flex-column min-vh-100" style="min-width: 0">
-        <nav class="navbar bg-white border-bottom px-3 sticky-top">
-            <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMobile" aria-label="Buka menu">
-                <i class="bi bi-list"></i>
-            </button>
-            <span class="fw-semibold d-none d-sm-inline">@yield('title', 'Dashboard')</span>
-            <div class="dropdown ms-auto">
-                <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                    <i class="bi bi-person-circle"></i>
-                    <span class="d-none d-sm-inline">{{ $user->name }}</span>
-                    <span class="badge bg-cream text-brand">{{ $user->role->label() }}</span>
+    <div class="flex-grow-1" style="min-width: 0">
+        {{-- Bar atas hanya di HP/tablet --}}
+        <header class="site-header sticky-top d-lg-none no-print">
+            <div class="d-flex align-items-center justify-content-between px-3 py-2">
+                <a class="site-logo brand-logo" href="{{ route('dashboard') }}">
+                    <i class="bi bi-bag-fill" aria-hidden="true"></i> {{ config('leather.name') }}
+                </a>
+                <button class="btn btn-icon fs-4" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMobile" aria-label="Buka menu">
+                    <i class="bi bi-list" aria-hidden="true"></i>
                 </button>
-                <ul class="dropdown-menu dropdown-menu-end">
-                    <li><a class="dropdown-item" href="{{ route('catalog.index') }}" target="_blank"><i class="bi bi-shop"></i> Lihat E-Catalog</a></li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button class="dropdown-item text-danger" type="submit"><i class="bi bi-box-arrow-right"></i> Keluar</button>
-                        </form>
-                    </li>
-                </ul>
             </div>
-        </nav>
+        </header>
 
-        <main class="p-3 p-md-4 flex-grow-1">
+        <main class="admin-main">
             @include('layouts.partials.alerts')
             @yield('content')
         </main>
@@ -60,13 +48,9 @@
 </div>
 
 {{-- Sidebar HP/tablet --}}
-<div class="offcanvas offcanvas-start sidebar text-white" tabindex="-1" id="sidebarMobile">
-    <div class="offcanvas-header">
-        <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
-    </div>
-    <div class="offcanvas-body d-flex flex-column pt-0">
-        @include('layouts.partials.sidebar')
-    </div>
+<div class="offcanvas offcanvas-start sidebar" tabindex="-1" id="sidebarMobile" aria-label="Menu">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
+    @include('layouts.partials.sidebar')
 </div>
 
 @stack('scripts')

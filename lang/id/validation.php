@@ -40,7 +40,7 @@ return [
     'custom' => [],
 
     'attributes' => [
-        'email' => 'email',
+        'username' => 'username',
         'password' => 'kata sandi',
     ],
 ];

@@ -5,59 +5,56 @@
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <div>
-        <h1 class="h4 mb-0">Laporan Penjualan</h1>
+        <h1 class="h4 fw-bold mb-0">Laporan Penjualan</h1>
         <div class="text-muted">Periode {{ $from->translatedFormat('d F Y') }} – {{ $to->translatedFormat('d F Y') }}</div>
     </div>
     <button type="button" onclick="window.print()" class="btn btn-outline-primary no-print"><i class="bi bi-printer"></i> Cetak Laporan</button>
 </div>
 
-<form method="GET" class="row g-2 mb-4 no-print" novalidate>
-    <div class="col-6 col-md-3">
-        <label class="form-label small mb-1" for="dari">Dari tanggal</label>
-        <input type="date" id="dari" name="dari" value="{{ request('dari', $from->toDateString()) }}" class="form-control @error('dari') is-invalid @enderror">
-        @error('dari') <div class="invalid-feedback">{{ $message }}</div> @enderror
-    </div>
-    <div class="col-6 col-md-3">
-        <label class="form-label small mb-1" for="sampai">Sampai tanggal</label>
-        <input type="date" id="sampai" name="sampai" value="{{ request('sampai', $to->toDateString()) }}" class="form-control @error('sampai') is-invalid @enderror">
-        @error('sampai') <div class="invalid-feedback">{{ $message }}</div> @enderror
-    </div>
-    <div class="col-12 col-md-6 d-flex align-items-end gap-2 flex-wrap">
-        <button class="btn btn-primary"><i class="bi bi-funnel"></i> Tampilkan</button>
-        <a class="btn btn-outline-secondary" href="{{ route('admin.reports.index', ['dari' => today()->toDateString(), 'sampai' => today()->toDateString()]) }}">Hari ini</a>
-        <a class="btn btn-outline-secondary" href="{{ route('admin.reports.index', ['dari' => today()->subDays(6)->toDateString(), 'sampai' => today()->toDateString()]) }}">7 hari</a>
-        <a class="btn btn-outline-secondary" href="{{ route('admin.reports.index') }}">Bulan ini</a>
-    </div>
-</form>
-
-<div class="row g-3 mb-4">
-    @foreach ([
-        ['icon' => 'cash-stack', 'label' => 'Total Pendapatan', 'value' => rupiah($summary['revenue'])],
-        ['icon' => 'receipt', 'label' => 'Jumlah Transaksi', 'value' => number_format($summary['transactions'], 0, ',', '.')],
-        ['icon' => 'bag-check', 'label' => 'Barang Terjual', 'value' => number_format($summary['items'], 0, ',', '.')],
-        ['icon' => 'graph-up', 'label' => 'Rata-rata per Transaksi', 'value' => rupiah($summary['average'])],
-    ] as $stat)
-        <div class="col-6 col-xl-3">
-            <div class="card border-0 shadow-sm stat-card h-100">
-                <div class="card-body d-flex align-items-center gap-3">
-                    <div class="icon flex-shrink-0"><i class="bi bi-{{ $stat['icon'] }}"></i></div>
-                    <div style="min-width: 0">
-                        <div class="small text-muted">{{ $stat['label'] }}</div>
-                        <div class="fs-5 fw-bold text-truncate">{{ $stat['value'] }}</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    @endforeach
+@php
+    $today = today()->toDateString();
+    $ranges = [
+        'Hari ini' => [$today, $today],
+        '7 hari' => [today()->subDays(6)->toDateString(), $today],
+        'Bulan ini' => [today()->startOfMonth()->toDateString(), $today],
+    ];
+    // Tanpa pilihan tanggal, laporan menampilkan bulan ini
+    $activeRange = request()->hasAny(['dari', 'sampai'])
+        ? array_search([$from->toDateString(), $to->toDateString()], $ranges, true)
+        : 'Bulan ini';
+@endphp
+<div class="filter-bar no-print">
+    <nav class="category-pills" aria-label="Pilihan periode">
+        @foreach ($ranges as $label => $range)
+            <a href="{{ route('admin.reports.index', ['dari' => $range[0], 'sampai' => $range[1]]) }}"
+               class="category-pill {{ $label === $activeRange ? 'active' : '' }}" @if ($label === $activeRange) aria-current="true" @endif>{{ $label }}</a>
+        @endforeach
+    </nav>
+    <form method="GET" class="filter-dates ms-lg-auto" novalidate>
+        <input type="date" name="dari" value="{{ request('dari', $from->toDateString()) }}" class="form-control @error('dari') is-invalid @enderror" aria-label="Dari tanggal">
+        <span class="text-muted">–</span>
+        <input type="date" name="sampai" value="{{ request('sampai', $to->toDateString()) }}" class="form-control @error('sampai') is-invalid @enderror" aria-label="Sampai tanggal">
+        <button class="btn btn-outline-primary">Tampilkan</button>
+    </form>
 </div>
+@if ($errors->hasAny(['dari', 'sampai']))
+    <div class="text-danger small mb-3 no-print">{{ $errors->first('dari') ?: $errors->first('sampai') }}</div>
+@endif
+
+@include('partials.stats', ['stats' => [
+    'Total pendapatan' => rupiah($summary['revenue']),
+    'Jumlah transaksi' => number_format($summary['transactions'], 0, ',', '.'),
+    'Barang terjual' => number_format($summary['items'], 0, ',', '.'),
+    'Rata-rata per transaksi' => rupiah($summary['average']),
+]])
 
 <div class="row g-3 mb-4">
     <div class="col-lg-6">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-header bg-white fw-semibold">Rekap Harian</div>
+        <div class="card panel h-100">
+            <div class="card-header fw-semibold">Rekap Harian</div>
             <div class="table-responsive">
                 <table class="table table-sm mb-0">
-                    <thead class="table-light"><tr><th>Tanggal</th><th class="text-center">Transaksi</th><th class="text-end">Pendapatan</th></tr></thead>
+                    <thead><tr><th>Tanggal</th><th class="text-center">Transaksi</th><th class="text-end">Pendapatan</th></tr></thead>
                     <tbody>
                         @forelse ($daily as $row)
                             <tr>
@@ -74,11 +71,11 @@
         </div>
     </div>
     <div class="col-lg-6">
-        <div class="card border-0 shadow-sm mb-3">
-            <div class="card-header bg-white fw-semibold">Produk Terlaris</div>
+        <div class="card panel mb-3">
+            <div class="card-header fw-semibold">Produk Terlaris</div>
             <div class="table-responsive">
                 <table class="table table-sm mb-0">
-                    <thead class="table-light"><tr><th>#</th><th>Produk</th><th class="text-center">Terjual</th><th class="text-end">Pendapatan</th></tr></thead>
+                    <thead><tr><th>#</th><th>Produk</th><th class="text-center">Terjual</th><th class="text-end">Pendapatan</th></tr></thead>
                     <tbody>
                         @forelse ($topProducts as $i => $row)
                             <tr>
@@ -94,8 +91,8 @@
                 </table>
             </div>
         </div>
-        <div class="card border-0 shadow-sm">
-            <div class="card-header bg-white fw-semibold">Per Metode Pembayaran</div>
+        <div class="card panel">
+            <div class="card-header fw-semibold">Per Metode Pembayaran</div>
             <ul class="list-group list-group-flush">
                 @forelse ($byPayment as $row)
                     <li class="list-group-item d-flex justify-content-between">
@@ -110,11 +107,11 @@
     </div>
 </div>
 
-<div class="card border-0 shadow-sm">
-    <div class="card-header bg-white fw-semibold">Daftar Transaksi</div>
+<div class="card panel">
+    <div class="card-header fw-semibold">Daftar Transaksi</div>
     <div class="table-responsive">
         <table class="table table-hover table-sm align-middle mb-0">
-            <thead class="table-light">
+            <thead>
                 <tr><th>No. Nota</th><th>Waktu</th><th class="d-none d-md-table-cell">Kasir</th><th class="text-center">Item</th><th class="d-none d-sm-table-cell">Pembayaran</th><th class="text-end">Total</th></tr>
             </thead>
             <tbody>

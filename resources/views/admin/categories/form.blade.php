@@ -3,9 +3,9 @@
 @section('title', $category->exists ? 'Ubah Kategori' : 'Tambah Kategori')
 
 @section('content')
-<h1 class="h4 mb-3">{{ $category->exists ? 'Ubah Kategori' : 'Tambah Kategori' }}</h1>
+<h1 class="h4 fw-bold mb-3">{{ $category->exists ? 'Ubah Kategori' : 'Tambah Kategori' }}</h1>
 
-<div class="card border-0 shadow-sm" style="max-width: 640px">
+<div class="card panel" style="max-width: 640px">
     <div class="card-body">
         <form method="POST" action="{{ $category->exists ? route('admin.categories.update', $category) : route('admin.categories.store') }}" novalidate>
             @csrf

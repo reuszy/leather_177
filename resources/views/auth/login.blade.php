@@ -6,25 +6,25 @@
     <title>Masuk — {{ config('leather.name') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-cream">
+<body class="admin">
 <div class="container min-vh-100 d-flex align-items-center justify-content-center py-4">
     <div class="w-100" style="max-width: 400px">
         <div class="text-center mb-4">
-            <div class="fs-2 brand-logo text-brand"><i class="bi bi-bag-fill"></i> {{ config('leather.name') }}</div>
+            <div class="fs-3 brand-logo text-brand"><i class="bi bi-bag-fill"></i> {{ config('leather.name') }}</div>
             <div class="text-muted">Masuk untuk pemilik dan kasir</div>
         </div>
 
-        <div class="card shadow-sm border-0">
+        <div class="card panel">
             <div class="card-body p-4">
                 @include('layouts.partials.alerts')
 
                 <form method="POST" action="{{ route('login.store') }}" novalidate>
                     @csrf
                     <div class="mb-3">
-                        <label for="email" class="form-label">Email</label>
-                        <input type="email" id="email" name="email" value="{{ old('email') }}"
-                               class="form-control @error('email') is-invalid @enderror" required autofocus autocomplete="username">
-                        @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" id="username" name="username" value="{{ old('username') }}"
+                               class="form-control @error('username') is-invalid @enderror" required autofocus autocomplete="username" autocapitalize="none" spellcheck="false">
+                        @error('username') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
                     <div class="mb-3">
                         <label for="password" class="form-label">Kata Sandi</label>

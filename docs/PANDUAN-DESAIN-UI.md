@@ -18,9 +18,9 @@ Hasil impor tetap perlu dirapikan agar layak dijadikan lampiran laporan.
 | Token | Nilai | Pemakaian |
 | --- | --- | --- |
 | Cokelat kulit (primary) | `#6B4226` | Logo katalog, tombol utama, filter kategori aktif, harga |
-| Cokelat tua | `#4A2C18` | Sidebar admin, *hover* tombol |
+| Cokelat tua | `#4A2C18` | *Hover* tombol, teks filter |
 | Tan | `#C69C6D` | Aksen, *focus ring*, ikon placeholder |
-| Krem | `#F7F1E8` | Latar kartu info, placeholder gambar |
+| Krem | `#F7F1E8` | Menu aktif di sidebar, kolom pencarian katalog, placeholder gambar |
 | Latar halaman | `#FAF8F5` | Body |
 | Hijau WhatsApp | `#1F9D55` | Semua tombol WhatsApp |
 | Status stok | hijau = tersedia, kuning = terbatas (≤ 3), merah = habis | Badge stok |
@@ -47,13 +47,15 @@ Kartu produk memuat: foto 1:1, kategori, nama, harga, badge stok, dan tombol Wha
 
 | No | Halaman | URL | Isi utama |
 | --- | --- | --- | --- |
-| B1 | Login | `/login` | Email, kata sandi, "Ingat saya", tombol Masuk |
+| B1 | Login | `/login` | Username, kata sandi, "Ingat saya", tombol Masuk |
+
+Seluruh halaman internal (C dan D) memakai sidebar putih: logo, menu (aktif berlatar krem), tautan e-catalog, lalu nama, peran, dan tombol Keluar di bagian bawah. Di HP sidebar menjadi menu geser yang dibuka dari bar atas. Kartu dan tabel berlatar putih dengan garis tipis tanpa bayangan (sudut 12 px), tombol dan filter berbentuk pil, badge status berwarna lembut.
 
 ### C. Pemilik
 
 | No | Halaman | URL | Isi utama |
 | --- | --- | --- | --- |
-| C1 | Dashboard | `/dashboard` | 4 kartu statistik, daftar stok menipis, 5 transaksi terakhir |
+| C1 | Dashboard | `/dashboard` | Panel 4 angka ringkasan, daftar stok menipis, 5 transaksi terakhir |
 | C2 | Daftar Produk | `/admin/produk` | Filter (cari, kategori, status), tabel + aksi stok/ubah/hapus |
 | C3 | Form Produk | `/admin/produk/create`, `/admin/produk/{id}/edit` | Nama, kode, kategori, harga, stok awal (hanya saat tambah), deskripsi, unggah hingga 8 foto + pratinjau + pilih foto utama, saklar tampil di katalog |
 | C4 | Daftar Kategori | `/admin/kategori` | Tabel + jumlah produk |
@@ -61,7 +63,7 @@ Kartu produk memuat: foto 1:1, kategori, nama, harga, badge stok, dan tombol Wha
 | C6 | Stok | `/admin/stok` | Filter semua/menipis/habis, tabel stok |
 | C7 | Ubah Stok | `/admin/stok/{id}` | Pilihan barang masuk / stok opname, jumlah, keterangan, 10 riwayat terakhir |
 | C8 | Riwayat Stok | `/admin/stok/riwayat` | Tabel seluruh perubahan stok + filter jenis/tanggal |
-| C9 | Laporan Penjualan | `/admin/laporan` | Filter periode (hari ini/7 hari/bulan ini), 4 kartu ringkasan, rekap harian, produk terlaris, per metode bayar, daftar transaksi, tombol cetak |
+| C9 | Laporan Penjualan | `/admin/laporan` | Filter periode (hari ini/7 hari/bulan ini), panel 4 angka ringkasan, rekap harian, produk terlaris, per metode bayar, daftar transaksi, tombol cetak |
 
 ### D. Kasir dan Pemilik
 

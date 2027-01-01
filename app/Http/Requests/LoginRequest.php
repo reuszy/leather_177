@@ -14,8 +14,19 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'email'],
+            'username' => ['required', 'string', 'max:255'],
             'password' => ['required', 'string'],
+        ];
+    }
+
+    /** Isian yang mengandung "@" dicocokkan sebagai email, selain itu sebagai username. */
+    public function credentials(): array
+    {
+        $login = $this->validated('username');
+
+        return [
+            str_contains($login, '@') ? 'email' : 'username' => $login,
+            'password' => $this->validated('password'),
         ];
     }
 }

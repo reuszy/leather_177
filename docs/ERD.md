@@ -20,6 +20,7 @@ erDiagram
     USERS {
         bigint id PK
         varchar name
+        varchar username UK
         varchar email UK
         varchar password "hash bcrypt"
         varchar role "owner | cashier"
@@ -125,7 +126,8 @@ Tabel bawaan Laravel (`sessions`, `password_reset_tokens`, `cache`, `cache_locks
 | --- | --- | --- | --- | --- |
 | id | BIGINT UNSIGNED | PK | Tidak | Auto increment |
 | name | VARCHAR(255) | | Tidak | Nama pengguna |
-| email | VARCHAR(255) | UK | Tidak | Dipakai untuk login |
+| username | VARCHAR(50) | UK | Ya | Dipakai untuk login |
+| email | VARCHAR(255) | UK | Tidak | Dapat dipakai untuk login sebagai pengganti username |
 | email_verified_at | TIMESTAMP | | Ya | Bawaan Laravel |
 | password | VARCHAR(255) | | Tidak | Disimpan sebagai *hash* bcrypt |
 | role | VARCHAR(20) | IDX | Tidak | `owner` (Pemilik) atau `cashier` (Kasir) |

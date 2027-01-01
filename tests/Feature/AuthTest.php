@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Database\Seeders\UserSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -19,7 +20,7 @@ class AuthTest extends TestCase
     {
         $owner = User::factory()->owner()->create();
 
-        $this->post('/login', ['email' => $owner->email, 'password' => 'password'])
+        $this->post('/login', ['username' => $owner->username, 'password' => 'password'])
             ->assertRedirect(route('dashboard'));
 
         $this->assertAuthenticatedAs($owner);
@@ -30,9 +31,27 @@ class AuthTest extends TestCase
     {
         $cashier = User::factory()->cashier()->create();
 
-        $this->post('/login', ['email' => $cashier->email, 'password' => 'password']);
+        $this->post('/login', ['username' => $cashier->username, 'password' => 'password']);
 
         $this->get('/dashboard')->assertRedirect(route('pos.create'));
+    }
+
+    public function test_login_dengan_email_tetap_dapat_dipakai(): void
+    {
+        $user = User::factory()->create(['username' => null]);
+
+        $this->post('/login', ['username' => $user->email, 'password' => 'password'])
+            ->assertRedirect(route('dashboard'));
+
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_seeder_akun_dapat_dijalankan_berulang(): void
+    {
+        $this->seed(UserSeeder::class);
+        $this->seed(UserSeeder::class);
+
+        $this->assertSame(2, User::count());
     }
 
     public function test_login_gagal_dengan_kata_sandi_salah(): void
@@ -40,16 +59,16 @@ class AuthTest extends TestCase
         $user = User::factory()->create();
 
         $this->from('/login')
-            ->post('/login', ['email' => $user->email, 'password' => 'salah'])
+            ->post('/login', ['username' => $user->username, 'password' => 'salah'])
             ->assertRedirect('/login')
-            ->assertSessionHasErrors(['email' => 'Email atau kata sandi salah.']);
+            ->assertSessionHasErrors(['username' => 'Username atau kata sandi salah.']);
 
         $this->assertGuest();
     }
 
-    public function test_login_wajib_mengisi_email_dan_kata_sandi(): void
+    public function test_login_wajib_mengisi_username_dan_kata_sandi(): void
     {
-        $this->post('/login', [])->assertSessionHasErrors(['email', 'password']);
+        $this->post('/login', [])->assertSessionHasErrors(['username', 'password']);
     }
 
     public function test_kata_sandi_disimpan_dalam_bentuk_hash(): void

@@ -9,7 +9,7 @@
     <a href="{{ route('sales.index') }}" class="btn btn-outline-secondary"><i class="bi bi-list"></i> Riwayat Transaksi</a>
 </div>
 
-<div class="card border shadow-sm receipt mx-auto">
+<div class="card panel receipt mx-auto">
     <div class="card-body">
         <div class="text-center mb-2">
             <div class="fw-bold fs-5">{{ strtoupper(config('leather.name')) }}</div>

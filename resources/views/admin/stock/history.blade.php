@@ -4,26 +4,27 @@
 
 @section('content')
 <a href="{{ route('admin.stock.index') }}" class="small"><i class="bi bi-arrow-left"></i> Kembali ke daftar stok</a>
-<h1 class="h4 mt-2 mb-3">Riwayat Perubahan Stok</h1>
+<h1 class="h4 fw-bold mt-2 mb-3">Riwayat Perubahan Stok</h1>
 
-<form method="GET" class="row g-2 mb-3">
-    <div class="col-12 col-md-3">
-        <select name="jenis" class="form-select">
-            <option value="">Semua jenis</option>
-            @foreach ($types as $type)
-                <option value="{{ $type->value }}" @selected(request('jenis') === $type->value)>{{ $type->label() }}</option>
-            @endforeach
-        </select>
+<form method="GET" class="filter-bar">
+    <select name="jenis" class="form-select" aria-label="Jenis perubahan" data-autosubmit>
+        <option value="">Semua jenis</option>
+        @foreach ($types as $type)
+            <option value="{{ $type->value }}" @selected(request('jenis') === $type->value)>{{ $type->label() }}</option>
+        @endforeach
+    </select>
+    <div class="filter-dates">
+        <input type="date" name="dari" value="{{ request('dari') }}" class="form-control" aria-label="Dari tanggal">
+        <span class="text-muted">–</span>
+        <input type="date" name="sampai" value="{{ request('sampai') }}" class="form-control" aria-label="Sampai tanggal">
+        <button class="btn btn-outline-primary">Tampilkan</button>
     </div>
-    <div class="col-6 col-md-3"><input type="date" name="dari" value="{{ request('dari') }}" class="form-control" aria-label="Dari tanggal"></div>
-    <div class="col-6 col-md-3"><input type="date" name="sampai" value="{{ request('sampai') }}" class="form-control" aria-label="Sampai tanggal"></div>
-    <div class="col-12 col-md-3 d-grid"><button class="btn btn-outline-primary"><i class="bi bi-funnel"></i> Filter</button></div>
 </form>
 
-<div class="card border-0 shadow-sm">
+<div class="card panel">
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
-            <thead class="table-light">
+            <thead>
                 <tr><th>Waktu</th><th>Produk</th><th>Jenis</th><th class="text-center">Perubahan</th><th class="text-center">Stok</th><th>Oleh</th></tr>
             </thead>
             <tbody>

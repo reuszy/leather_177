@@ -12,16 +12,20 @@ use Illuminate\Database\Seeder;
  */
 class UserSeeder extends Seeder
 {
+    private const OWNER_USERNAME = 'pemilik';
+
+    private const CASHIER_USERNAME = 'kasir';
+
     public function run(): void
     {
         User::updateOrCreate(
             ['email' => 'pemilik@leather177.test'],
-            ['name' => 'Hj. Opa Musyaropah', 'password' => 'password', 'role' => Role::Owner, 'email_verified_at' => now()],
+            ['name' => 'Hj. Opa Musyaropah', 'username' => self::OWNER_USERNAME ?: null, 'password' => 'password', 'role' => Role::Owner, 'email_verified_at' => now()],
         );
 
         User::updateOrCreate(
             ['email' => 'kasir@leather177.test'],
-            ['name' => 'Kasir Leather 177', 'password' => 'password', 'role' => Role::Cashier, 'email_verified_at' => now()],
+            ['name' => 'Kasir Leather 177', 'username' => self::CASHIER_USERNAME ?: null, 'password' => 'password', 'role' => Role::Cashier, 'email_verified_at' => now()],
         );
     }
 }

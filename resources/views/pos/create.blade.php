@@ -14,20 +14,22 @@
     </div>
 @endif
 
+<h1 class="h4 fw-bold mb-3">Kasir (POS)</h1>
+
 <div class="row g-3">
     {{-- Daftar produk --}}
     <div class="col-lg-7 col-xl-8">
-        <div class="card border-0 shadow-sm">
+        <div class="card panel">
             <div class="card-body">
                 <div class="row g-2 mb-3">
                     <div class="col-md-7">
-                        <div class="input-group">
-                            <span class="input-group-text"><i class="bi bi-search"></i></span>
-                            <input type="search" id="posSearch" class="form-control" placeholder="Cari nama / kode produk, tekan Enter untuk menambah" autofocus autocomplete="off">
+                        <div class="search-field">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <input type="search" id="posSearch" class="form-control" placeholder="Cari nama atau kode, lalu tekan Enter" aria-label="Cari produk" autofocus autocomplete="off">
                         </div>
                     </div>
                     <div class="col-md-5">
-                        <select id="posCategory" class="form-select" aria-label="Filter kategori">
+                        <select id="posCategory" class="form-select rounded-pill" aria-label="Filter kategori">
                             <option value="">Semua kategori</option>
                             @foreach ($categories as $category)
                                 <option value="{{ $category->id }}">{{ $category->name }}</option>
@@ -46,10 +48,10 @@
 
     {{-- Keranjang --}}
     <div class="col-lg-5 col-xl-4">
-        <form method="POST" action="{{ route('pos.store') }}" id="posForm" class="card border-0 shadow-sm position-sticky" style="top: 72px" novalidate>
+        <form method="POST" action="{{ route('pos.store') }}" id="posForm" class="card panel position-sticky" style="top: 1.5rem" novalidate>
             @csrf
-            <div class="card-header bg-white d-flex justify-content-between align-items-center">
-                <span class="fw-semibold"><i class="bi bi-cart3"></i> Keranjang</span>
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span class="fw-semibold">Keranjang</span>
                 <button type="button" id="posClear" class="btn btn-sm btn-link text-danger p-0">Kosongkan</button>
             </div>
 
@@ -99,7 +101,7 @@
                 <div id="posItemsInputs"></div>
 
                 <button type="submit" id="posSubmit" class="btn btn-primary btn-lg w-100 mt-3" disabled>
-                    <i class="bi bi-check2-circle"></i> Simpan Transaksi
+                    Simpan Transaksi
                 </button>
             </div>
         </form>

@@ -46,6 +46,8 @@ Selama mengubah tampilan, jalankan `npm run dev` di terminal kedua agar CSS/JS d
 | Pemilik | `pemilik@leather177.test` | `password` |
 | Kasir | `kasir@leather177.test` | `password` |
 
+Login memakai username yang diisi di `database/seeders/UserSeeder.php`. Email di atas juga dapat diketik di kolom username, misalnya bila username belum diisi.
+
 Ganti kata sandi sebelum sistem dipakai sungguhan. Seeder juga membuat 21 produk contoh dalam 5 kategori dan sekitar 26 transaksi contoh selama 14 hari terakhir. Semuanya data perkiraan dan perlu diganti dengan data asli dari pemilik.
 
 ## Pengaturan toko (`.env`)

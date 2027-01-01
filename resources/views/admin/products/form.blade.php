@@ -3,7 +3,7 @@
 @section('title', $product->exists ? 'Ubah Produk' : 'Tambah Produk')
 
 @section('content')
-<h1 class="h4 mb-3">{{ $product->exists ? 'Ubah Produk' : 'Tambah Produk' }}</h1>
+<h1 class="h4 fw-bold mb-3">{{ $product->exists ? 'Ubah Produk' : 'Tambah Produk' }}</h1>
 
 @if ($categories->isEmpty())
     <div class="alert alert-warning">
@@ -18,7 +18,7 @@
 
     <div class="row g-3">
         <div class="col-lg-8">
-            <div class="card border-0 shadow-sm">
+            <div class="card panel">
                 <div class="card-body">
                     <div class="row g-3">
                         <div class="col-md-8">
@@ -84,7 +84,7 @@
         </div>
 
         <div class="col-lg-4">
-            <div class="card border-0 shadow-sm mb-3">
+            <div class="card panel mb-3">
                 <div class="card-body" data-product-photos data-max="{{ \App\Models\ProductImage::MAX_PER_PRODUCT }}">
                     <label for="images" class="form-label">Foto Produk</label>
                     @php
@@ -132,7 +132,7 @@
                 </div>
             </div>
 
-            <div class="card border-0 shadow-sm mb-3">
+            <div class="card panel mb-3">
                 <div class="card-body">
                     <input type="hidden" name="is_active" value="0">
                     <div class="form-check form-switch">

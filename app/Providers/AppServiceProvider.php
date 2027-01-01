@@ -19,9 +19,9 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFive();
 
-        // Maksimal 5 percobaan login per menit per email + IP (mencegah tebak kata sandi)
+        // Maksimal 5 percobaan login per menit per username + IP (mencegah tebak kata sandi)
         RateLimiter::for('login', function (Request $request) {
-            return Limit::perMinute(5)->by(strtolower((string) $request->input('email')).'|'.$request->ip());
+            return Limit::perMinute(5)->by(strtolower((string) $request->input('username')).'|'.$request->ip());
         });
     }
 }

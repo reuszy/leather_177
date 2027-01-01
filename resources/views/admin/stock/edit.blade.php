@@ -4,11 +4,11 @@
 
 @section('content')
 <a href="{{ route('admin.stock.index') }}" class="small"><i class="bi bi-arrow-left"></i> Kembali ke daftar stok</a>
-<h1 class="h4 mt-2 mb-3">Ubah Stok: {{ $product->name }}</h1>
+<h1 class="h4 fw-bold mt-2 mb-3">Ubah Stok: {{ $product->name }}</h1>
 
 <div class="row g-3">
     <div class="col-lg-5">
-        <div class="card border-0 shadow-sm mb-3">
+        <div class="card panel mb-3">
             <div class="card-body d-flex align-items-center gap-3">
                 @include('partials.product-image', ['product' => $product, 'class' => 'table-thumb'])
                 <div>
@@ -19,7 +19,7 @@
             </div>
         </div>
 
-        <div class="card border-0 shadow-sm">
+        <div class="card panel">
             <div class="card-body">
                 <form method="POST" action="{{ route('admin.stock.update', $product) }}" novalidate>
                     @csrf
@@ -64,11 +64,11 @@
     </div>
 
     <div class="col-lg-7">
-        <div class="card border-0 shadow-sm">
-            <div class="card-header bg-white fw-semibold">10 Perubahan Stok Terakhir</div>
+        <div class="card panel">
+            <div class="card-header fw-semibold">10 Perubahan Stok Terakhir</div>
             <div class="table-responsive">
                 <table class="table table-sm align-middle mb-0">
-                    <thead class="table-light">
+                    <thead>
                         <tr><th>Waktu</th><th>Jenis</th><th class="text-center">Perubahan</th><th class="text-center">Stok</th><th class="d-none d-md-table-cell">Oleh</th></tr>
                     </thead>
                     <tbody>
